@@ -420,7 +420,11 @@ processCovs <- function(
 	first_period_mat <- df_first[, covs, drop = FALSE]
 	has_na <- vapply(
 		covs,
-		function(cov_name) anyNA(first_period_mat[, cov_name]),
+		# An infinite value counts as missing, as `NaN` does.
+		function(cov_name) {
+			x <- first_period_mat[, cov_name]
+			anyNA(x) || any(is.infinite(x))
+		},
 		logical(1)
 	)
 	if (verbose) {
@@ -429,7 +433,8 @@ processCovs <- function(
 		df_first_unit_vec <- df_first[, unit_var]
 		for (cov_name in covs[has_na]) {
 			bad_unit <- df_first_unit_vec[
-				is.na(first_period_mat[, cov_name])
+				is.na(first_period_mat[, cov_name]) |
+					is.infinite(first_period_mat[, cov_name])
 			][1]
 			message(
 				"Covariate '",

@@ -17,6 +17,12 @@
 
 ### Defensive improvements
 
+- `fetwfe()`, `etwfe()`, `betwfe()`, and `twfeCovs()` now stop with a named error
+  on an infinite value in the response. A covariate with an infinite first-period
+  value is now dropped with the missing-values warning, as one with `NaN` is.
+  Both used to stop with errors that named neither the column nor the cause
+  (#602).
+
 - `genCoefs()`, `genCoefsCore()`, `simulateData()`, and `simulateDataCore()` now
   reject fractional `T`, `G`, `d`, and `N` with a clear error instead of failing
   later with an unclear one. `simulateDataCore()` now also gives a clear error
